@@ -2,6 +2,7 @@
 'use strict';
 
 const translations = {
+  readPublication: '阅读论文 ↗',
   artNote: '动态习作 · 波场、信号与光线',
   navResearch: '科研', researchLabel: '科研经历与论文', researchTitle: '向自然学习。<br><em>为水下探索创造。</em>',
   lateralTitle: '人工侧线感知', lateralBody: '独立开展基于压力传感器的感知原型研究，初步面向静水中的深度和姿态估计。已使用合成压力数据进行板上处理性能预实验，真实传感器采集与实验验证尚待开展。',
@@ -14,7 +15,7 @@ const translations = {
   skip: '跳至正文', brandCaption: '一份持续生长的个人手记', navAbout: '关于我', navExplore: '探索方向', navQuestion: '一个问题', contact: '打个招呼',
   affiliation: '北京大学 · 机器人工程', heroDescription: '在严谨的结构与<br>自由的创造之间。', heroRole: '本科生，也永远是学习者。<br>一边探索，一边寻找下一个问题。',
   exhibitDescription: '本科科研学习者，探索仿生机器人与水下感知。',
-  exhibitAction: '探索我的兴趣',
+  exhibitAction: '了解我的研究',
   sculptureCredit: '克律西波斯大理石头像',
   sculpturePeriod: '公元 1 世纪罗马仿制品 · 大都会艺术博物馆',
   paintingCredit: '伦勃朗《亚里士多德与荷马半身像》（局部）',
@@ -105,6 +106,13 @@ function setLanguage(next) {
   document.querySelector('.painting img').alt = language === 'zh'
     ? '伦勃朗画作局部，亚里士多德用手轻触荷马的大理石半身像'
     : 'Aristotle’s hand rests on Homer’s marble bust, a detail from Rembrandt’s painting';
+  document.querySelector('.paper-study').alt = language === 'zh'
+    ? '内侧呈蓝色的抽象纸带习作'
+    : 'An abstract paper ribbon with a blue inner fold';
+  document.querySelectorAll('.plate-expand').forEach(button => {
+    const caption = button.closest('figcaption').querySelector('span').textContent;
+    button.setAttribute('aria-label', `${language === 'zh' ? '放大图版' : 'Enlarge'}: ${caption}`);
+  });
   document.querySelector('.contact-arrow').setAttribute('aria-label', language === 'zh' ? '给 Sinuo Sun 发邮件' : 'Email Sinuo Sun');
   document.title = language === 'zh' ? 'Sinuo Sun — 一份持续生长的个人手记' : 'Sinuo Sun — A personal field notebook';
   updateMenuLabel();

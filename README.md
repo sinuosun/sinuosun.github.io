@@ -50,4 +50,4 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## Editorial art and motion
 
-`assets/paper-study.png` is an AI-generated abstract paper study. `motion-studies.js` draws conceptual wave, signal, and optical animations locally with Canvas. Animations pause offscreen, when the document is hidden, via the page pause control, and under reduced-motion preferences. These illustrations describe concepts rather than research results.
+`assets/paper-study.jpg` is an AI-generated abstract paper study. `motion-studies.js` draws conceptual wave, signal, and optical animations locally with Canvas. Animations pause offscreen, when the document is hidden, via the page pause control, and under reduced-motion preferences. These illustrations describe concepts rather than research results.
