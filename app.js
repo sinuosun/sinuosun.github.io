@@ -2,6 +2,7 @@
 'use strict';
 
 const translations = {
+  artNote: '动态习作 · 波场、信号与光线',
   navResearch: '科研', researchLabel: '科研经历与论文', researchTitle: '向自然学习。<br><em>为水下探索创造。</em>',
   lateralTitle: '人工侧线感知', lateralBody: '独立开展基于压力传感器的感知原型研究，初步面向静水中的深度和姿态估计。已使用合成压力数据进行板上处理性能预实验，真实传感器采集与实验验证尚待开展。',
   electroTitle: '水下电感知', electroBody: '参与电感知测试平台的硬件集成、传感器接线与电路调试，协助参数调整和采集脚本，开展重复试验并整理验证数据。',

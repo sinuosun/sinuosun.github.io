@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="gallery.css">
   <script src="app.js" defer></script>
+  <script src="motion-studies.js" defer></script>
 </head>
 <body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -70,7 +71,7 @@
     <section class="about page-width section-space" id="about" aria-labelledby="about-title">
       <div class="section-label"><span data-i18n="aboutLabel">A LITTLE CONTEXT</span></div>
       <div class="about-content">
-        <div class="about-title-group reveal"><h2 class="editorial-title" id="about-title" data-i18n="aboutTitle">Think deeply.<br>Build something.<br><em>Think again.</em></h2><svg class="pencil-underline" viewBox="0 0 300 16" aria-hidden="true"><path pathLength="1" class="sketch-stroke" d="M3 10Q128-3 296 6M8 14Q172 2 283 11"/></svg><svg class="thought-flow" viewBox="0 0 330 80" aria-hidden="true"><text x="5" y="30">idea</text><text x="124" y="30">prototype</text><text x="264" y="30">revision</text><path class="flow-arrow sketch-stroke" pathLength="1" d="M44 26Q79 7 112 24m-8-8 9 8-12 4M204 26q25-18 50-3m-8-7 9 7-12 4"/><path class="flow-return" d="M300 44Q166 93 17 45m1 10-2-11 12 1"/><text class="flow-caption" x="116" y="72">repeat, with curiosity.</text></svg></div>
+        <div class="about-title-group reveal"><h2 class="editorial-title" id="about-title" data-i18n="aboutTitle">Think deeply.<br>Build something.<br><em>Think again.</em></h2><svg class="pencil-underline" viewBox="0 0 300 16" aria-hidden="true"><path pathLength="1" class="sketch-stroke" d="M3 10Q128-3 296 6M8 14Q172 2 283 11"/></svg><img class="paper-study" src="assets/paper-study.png" width="1536" height="1024" loading="lazy" alt="An abstract paper ribbon with a blue inner fold"></div>
         <div class="about-copy reveal"><p class="lead" data-i18n="aboutLead">I am a B.Eng. candidate in Robotics Engineering at Peking University, interested in bio-inspired robotics, underwater sensing, embedded systems, and machine learning.</p><p data-i18n="aboutBody">I like turning abstract ideas into working prototypes, and confusing questions into clearer models. For me, engineering is a disciplined way of seeing — a conversation between what we imagine and what actually works.</p><p data-i18n="aboutPersonal">Away from the technical side, photography, literature, and writing remind me to pay attention to the human experience.</p><a class="text-link" href="https://github.com/sinuosun" target="_blank" rel="noopener noreferrer"><span data-i18n="githubLink">Find me on GitHub</span><svg><use href="#arrow"/></svg></a></div>
       </div>
 
@@ -122,10 +123,11 @@
     <section class="now page-width section-space" id="now" aria-labelledby="now-title">
       <div class="section-label"><span data-i18n="nowLabel">ON THE DESK, RIGHT NOW</span></div>
       <div class="now-heading reveal"><h2 class="editorial-title" id="now-title" data-i18n="nowTitle">A work in <em>progress.</em></h2><p data-i18n="nowIntro">Building foundations, trying small things,<br>leaving space for what comes next.</p></div>
+      <p class="art-note" data-i18n="artNote">Motion studies · waves, signals, and light</p>
       <div class="now-grid">
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><span class="desk-index">01 / FOUNDATIONS</span><img src="assets/study-plate.svg" width="480" height="280" loading="lazy" alt=""></div><h3 data-i18n="learningTitle">Learning the fundamentals</h3><p data-i18n="learningBody">Mathematical analysis, higher algebra, general physics, data structures, and algorithmic thinking.</p><span class="item-foot" data-i18n="learningFoot">THE GRAMMAR OF FUTURE WORK</span></article>
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><span class="desk-index">02 / EXPERIMENTS</span><img src="assets/experiment-plate.svg" width="480" height="280" loading="lazy" alt=""></div><h3 data-i18n="makingTitle">Making small experiments</h3><p data-i18n="makingBody">Python, web design, embedded development, and local AI-assisted workflows. Small prototypes to test bigger ideas.</p><span class="item-foot" data-i18n="makingFoot">MAKE IT. TEST IT. REVISE IT.</span></article>
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><span class="desk-index">03 / OBSERVATIONS</span><img src="assets/attention-plate.svg" width="480" height="280" loading="lazy" alt=""></div><h3 data-i18n="reflectTitle">Practicing attention</h3><p data-i18n="reflectBody">Photography, literature, and essays. Keeping technical curiosity connected to life beyond the screen.</p><span class="item-foot" data-i18n="reflectFoot">CLARITY IS A HABIT OF ATTENTION</span></article>
+        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="study" aria-label="Animated conceptual study of a wave field" role="img"></canvas></div></div><h3 data-i18n="learningTitle">Learning the fundamentals</h3><p data-i18n="learningBody">Mathematical analysis, higher algebra, general physics, data structures, and algorithmic thinking.</p><span class="item-foot" data-i18n="learningFoot">THE GRAMMAR OF FUTURE WORK</span></article>
+        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="experiment" aria-label="Animated conceptual study of sensor signal propagation" role="img"></canvas></div></div><h3 data-i18n="makingTitle">Making small experiments</h3><p data-i18n="makingBody">Python, web design, embedded development, and local AI-assisted workflows. Small prototypes to test bigger ideas.</p><span class="item-foot" data-i18n="makingFoot">MAKE IT. TEST IT. REVISE IT.</span></article>
+        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="attention" aria-label="Animated conceptual study of optical focusing" role="img"></canvas></div></div><h3 data-i18n="reflectTitle">Practicing attention</h3><p data-i18n="reflectBody">Photography, literature, and essays. Keeping technical curiosity connected to life beyond the screen.</p><span class="item-foot" data-i18n="reflectFoot">CLARITY IS A HABIT OF ATTENTION</span></article>
       </div>
 
     </section>

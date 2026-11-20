@@ -47,3 +47,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 - `assets/chrysippos.jpg`：[克律西波斯大理石头像](https://www.metmuseum.org/art/collection/search/251787)，公元 1 世纪罗马仿制品，原作属古希腊晚期公元前 3 世纪，大都会艺术博物馆（24.243）。首屏通过 CSS 混合模式呈现蓝色调。
 - `assets/rembrandt-aristotle.jpg`：[伦勃朗《亚里士多德与荷马半身像》](https://www.metmuseum.org/art/collection/search/437394)，1653 年，大都会艺术博物馆（61.198）。页面通过 CSS 展示手与雕像的局部。
+
+## Editorial art and motion
+
+`assets/paper-study.png` is an AI-generated abstract paper study. `motion-studies.js` draws conceptual wave, signal, and optical animations locally with Canvas. Animations pause offscreen, when the document is hidden, via the page pause control, and under reduced-motion preferences. These illustrations describe concepts rather than research results.
