@@ -2,11 +2,24 @@
 'use strict';
 
 const translations = {
+  navResearch: '科研', researchLabel: '科研经历与论文', researchTitle: '向自然学习。<br><em>为水下探索创造。</em>',
+  lateralTitle: '人工侧线感知', lateralBody: '独立开展基于压力传感器的感知原型研究，初步面向静水中的深度和姿态估计。已使用合成压力数据进行板上处理性能预实验，真实传感器采集与实验验证尚待开展。',
+  electroTitle: '水下电感知', electroBody: '参与电感知测试平台的硬件集成、传感器接线与电路调试，协助参数调整和采集脚本，开展重复试验并整理验证数据。',
+  publishedLabel: '正式发表 · 2026', skillsLabel: '工具与技能', skillsBody: 'Python、NumPy、scikit-learn；入门 TensorFlow/Keras 实验。STM32、Keil µVision、传感器集成、电路调试、EasyEDA Pro PCB 布局。基础 SolidWorks 建模；Git 与 GitHub。', projectsLabel: '公开学习手记',
+
+  fieldIndex: '几个相互连接的世界', conceptPlate: '概念图版', viewPlate: '查看图版', closePlate: '关闭',
+  mathPlate: '局部结构，全局形态', systemsPlate: '让现实闭合反馈回路', aiPlate: '智能，作为一个系统',
+  plateDisclaimer: '这是一幅概念示意图，并非已完成项目的成果展示。',
   skip: '跳至正文', brandCaption: '一份持续生长的个人手记', navAbout: '关于我', navExplore: '探索方向', navQuestion: '一个问题', contact: '打个招呼',
-  affiliation: '北京大学 · 工学院', heroDescription: '在严谨的结构与<br>自由的创造之间。', heroRole: '本科生，也永远是学习者。<br>一边探索，一边寻找下一个问题。',
-  artTitle: '一切探索，<br>始于一个问题。', artFootnote: '探索，未完待续', based: '中国 · 北京',
+  affiliation: '北京大学 · 机器人工程', heroDescription: '在严谨的结构与<br>自由的创造之间。', heroRole: '本科生，也永远是学习者。<br>一边探索，一边寻找下一个问题。',
+  exhibitDescription: '本科科研学习者，探索仿生机器人与水下感知。',
+  exhibitAction: '探索我的兴趣',
+  sculptureCredit: '克律西波斯大理石头像',
+  sculpturePeriod: '公元 1 世纪罗马仿制品 · 大都会艺术博物馆',
+  paintingCredit: '伦勃朗《亚里士多德与荷马半身像》（局部）',
+  paintingPeriod: '1653 年 · 大都会艺术博物馆',
   aboutLabel: '关于我，关于此刻', aboutTitle: '认真思考。<br>动手创造。<br><em>重新审视。</em>',
-  aboutLead: '我是北京大学的一名本科生，正在数学、嵌入式系统与 AI Agents 之间寻找自己的方向。',
+  aboutLead: '我是北京大学机器人工程专业本科生，关注仿生机器人、水下感知、嵌入式系统和机器学习。',
   aboutBody: '我喜欢把抽象的想法变成可以运行的原型，把模糊的问题整理成清晰的模型。对我而言，工程也是一种观察世界的方式：让想象与现实不断对话。',
   aboutPersonal: '技术之外，摄影、文学和写作提醒我，始终留意具体的人与生活。', githubLink: '在 GitHub 上找到我',
   principleOne: '思考，保持严谨', principleTwo: '实践，保持好奇', principleThree: '随时，重新出发',
@@ -85,7 +98,12 @@ function setLanguage(next) {
   input.placeholder = language === 'zh' ? translations.questionPlaceholder : 'What should I build next?';
   languageButton.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换为中文');
   document.querySelector('#reflect-button').setAttribute('aria-label', language === 'zh' ? '换个角度思考你的问题' : 'Reflect on your question');
-  document.querySelector('.round-link').setAttribute('aria-label', language === 'zh' ? '了解更多关于我' : 'Explore about me');
+  document.querySelector('.sculpture').alt = language === 'zh'
+    ? '古希腊哲学家克律西波斯的大理石头像'
+    : 'Marble portrait head of the Greek philosopher Chrysippos';
+  document.querySelector('.painting img').alt = language === 'zh'
+    ? '伦勃朗画作局部，亚里士多德用手轻触荷马的大理石半身像'
+    : 'Aristotle’s hand rests on Homer’s marble bust, a detail from Rembrandt’s painting';
   document.querySelector('.contact-arrow').setAttribute('aria-label', language === 'zh' ? '给 Sinuo Sun 发邮件' : 'Email Sinuo Sun');
   document.title = language === 'zh' ? 'Sinuo Sun — 一份持续生长的个人手记' : 'Sinuo Sun — A personal field notebook';
   updateMenuLabel();
@@ -169,10 +187,38 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.documentElement.classList.add('motion-enabled');
 }
 
-// Stop the two repeating decorations when their section leaves the viewport.
-if ('IntersectionObserver' in window) {
-  const heroObserver = new IntersectionObserver(entries => {
-    document.documentElement.classList.toggle('hero-offscreen', !entries[0].isIntersecting);
+// Native dialog preserves keyboard focus and supports Escape to close.
+const plateDialog = document.querySelector('#plate-dialog');
+const plateImage = document.querySelector('#plate-dialog-image');
+let plateTrigger;
+if (typeof plateDialog.showModal === 'function') {
+  document.querySelectorAll('.plate-expand').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const figure = button.closest('.research-plate');
+      const original = figure.querySelector('img');
+      plateImage.src = original.getAttribute('src');
+      plateImage.alt = original.alt;
+      document.querySelector('#plate-dialog-title').textContent = figure.querySelector('figcaption > span').textContent;
+      plateTrigger = button;
+      plateDialog.showModal();
+      document.documentElement.classList.add('plate-open');
+    });
   });
-  heroObserver.observe(document.querySelector('.hero'));
+  document.querySelector('#plate-close').addEventListener('click', () => plateDialog.close());
+  plateDialog.addEventListener('click', event => {
+    const bounds = plateDialog.getBoundingClientRect();
+    if (event.target === plateDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) plateDialog.close();
+  });
+  plateDialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('plate-open');
+    plateTrigger?.focus();
+  });
 }
+// Field links reveal the relevant study before the browser follows its anchor.
+document.querySelectorAll('.field-index a').forEach(link => {
+  link.addEventListener('click', () => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section) section.open = true;
+  });
+});
