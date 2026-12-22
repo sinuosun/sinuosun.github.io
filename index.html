@@ -1,153 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4eddf">
-  <meta name="description" content="Sinuo Sun — Robotics Engineering undergraduate at Peking University. Research in bio-inspired robotics, artificial lateral-line sensing, and underwater electrosensing.">
-  <meta property="og:title" content="Sinuo Sun — A personal field notebook">
-  <meta property="og:description" content="Bio-inspired robotics and underwater sensing. Research experience, publications, and open study notebooks.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sinuosun.github.io/">
-  <title>Sinuo Sun — A personal field notebook</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Sinuo Sun — Robotics Engineering · Peking University</title>
+  <meta name="description" content="Sinuo Sun, undergraduate researcher at Peking University. Bio-inspired robotics, underwater sensing, publications and open study notes.">
+  <meta name="theme-color" content="#faf8f1">
+  <meta property="og:title" content="Sinuo Sun — Underwater sensing &amp; robotics">
+  <meta property="og:description" content="Research, publications and study notes from Peking University.">
+  <meta property="og:image" content="https://sinuosun.github.io/assets/tuna.jpg">
+  <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="details.css">
-  <link rel="stylesheet" href="gallery.css?v=20261120-2">
-  <script src="app.js?v=20261120-2" defer></script>
-  <script src="motion-studies.js?v=20261120-2" defer></script>
+  <noscript><style>.plot,.horizon{display:none}</style></noscript>
+  <script defer src="app.js"></script>
+  <script defer src="motion-studies.js"></script>
 </head>
-<body>
-  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
-    <symbol id="sun" viewBox="0 0 80 80"><path d="M40 0v80M0 40h80M12 12l56 56M12 68l56-56M25 3l30 74M3 25l74 30M3 55l74-30M25 77 55 3"/></symbol>
+<body id="top">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.38.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6"/></symbol>
   </svg>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="header page-width">
-    <a class="brand" href="#top" aria-label="Sinuo Sun — home"><span class="brand-mark">s.</span><span>Sinuo Sun<span class="brand-caption" data-i18n="brandCaption">A PERSONAL FIELD NOTEBOOK</span></span></a>
-    <nav class="desktop-nav" aria-label="Primary navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#research" data-i18n="navResearch">Research</a><a href="#explorations" data-i18n="navExplore">Explorations</a></nav>
-    <div class="header-actions">
-      <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Pause decorative motion" aria-pressed="false" hidden><span class="motion-icon" aria-hidden="true"></span></button>
-      <button class="language-button" id="language-toggle" type="button" aria-label="切换为中文" hidden><span aria-hidden="true">EN <span class="language-divider">/</span> 中</span></button>
-      <a class="contact-link" href="mailto:snsun25@stu.pku.edu.cn"><span data-i18n="contact">Say hello</span><svg><use href="#arrow"/></svg></a>
-      <button class="menu-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false" hidden><span></span><span></span></button>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header class="wrap">
+    <a href="#top" class="brand"><img src="assets/favicon.svg" alt="" width="43" height="43">Sinuo Sun</a>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false" hidden><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+    <nav id="nav">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#publications" data-zh="论文">Publications</a>
+      <a href="#notes" data-zh="笔记">Notes</a>
+      <a href="#about" data-zh="关于我">About</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" lang="zh" hidden>中文</button>
+      <a href="#contact" class="contact-link"><span data-zh="联系我">Contact</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="#about" data-i18n="navAbout">About</a><a href="#research" data-i18n="navResearch">Research</a><a href="#explorations" data-i18n="navExplore">Explorations</a><a href="mailto:snsun25@stu.pku.edu.cn" data-i18n="contact">Say hello</a></nav>
   </header>
   <main id="main">
-    <section class="exhibit" id="top" aria-labelledby="hero-title">
-      <div class="exhibit-grid page-width">
-        <div class="exhibit-intro">
-          <p class="exhibit-affiliation" data-i18n="affiliation">PEKING UNIVERSITY · ROBOTICS ENGINEERING</p>
-          <h1 id="hero-title">Sinuo <em>Sun.</em></h1>
-          <p class="exhibit-description" data-i18n="exhibitDescription">An undergraduate researcher exploring bio-inspired robotics and underwater sensing.</p>
-          <div class="exhibit-links">
-            <a class="exhibit-action" href="#research"><span data-i18n="exhibitAction">Explore my research</span><svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
-            <a class="round-link exhibit-about" href="#about"><span data-i18n="navAbout">About</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <figure class="portrait-plate">
-          <div class="portrait-stage">
-            <div class="portrait-orbit" aria-hidden="true"></div>
-            <img class="sculpture" src="assets/chrysippos.jpg" width="900" height="1200" alt="Marble portrait head of the Greek philosopher Chrysippos" fetchpriority="high">
-          </div>
-          <figcaption class="artwork-credit">
-            <a href="https://www.metmuseum.org/art/collection/search/251787">
-              <span data-i18n="sculptureCredit">Chrysippos, marble portrait</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-            </a>
-            <span data-i18n="sculpturePeriod">Roman copy · 1st century CE · The Met</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <nav class="field-index page-width" aria-label="Explore the fields">
-        <span class="field-index-label" data-i18n="fieldIndex">A FEW CONNECTED WORLDS</span>
-        <a href="#field-math"><span>01</span><span data-i18n="mathTitle">Mathematics</span><span aria-hidden="true">↗</span></a>
-        <a href="#field-systems"><span>02</span><span data-i18n="systemsTitle">Embedded systems</span><span aria-hidden="true">↗</span></a>
-        <a href="#field-ai"><span>03</span><span data-i18n="aiTitle">AI &amp; agents</span><span aria-hidden="true">↗</span></a>
-      </nav>
-    </section>
-    <section class="about page-width section-space" id="about" aria-labelledby="about-title">
-      <div class="section-label"><span data-i18n="aboutLabel">A LITTLE CONTEXT</span></div>
-      <div class="about-content">
-        <div class="about-title-group reveal"><h2 class="editorial-title" id="about-title" data-i18n="aboutTitle">Think deeply.<br>Build something.<br><em>Think again.</em></h2><svg class="pencil-underline" viewBox="0 0 300 16" aria-hidden="true"><path pathLength="1" class="sketch-stroke" d="M3 10Q128-3 296 6M8 14Q172 2 283 11"/></svg><img class="paper-study" src="assets/paper-study.jpg" width="1536" height="1024" loading="lazy" alt="An abstract paper ribbon with a blue inner fold"></div>
-        <div class="about-copy reveal"><p class="lead" data-i18n="aboutLead">I am a B.Eng. candidate in Robotics Engineering at Peking University, interested in bio-inspired robotics, underwater sensing, embedded systems, and machine learning.</p><p data-i18n="aboutBody">I like turning abstract ideas into working prototypes, and confusing questions into clearer models. For me, engineering is a disciplined way of seeing — a conversation between what we imagine and what actually works.</p><p data-i18n="aboutPersonal">Away from the technical side, photography, literature, and writing remind me to pay attention to the human experience.</p><a class="text-link" href="https://github.com/sinuosun" target="_blank" rel="noopener noreferrer"><span data-i18n="githubLink">Find me on GitHub</span><svg><use href="#arrow"/></svg></a></div>
-      </div>
-
-    </section>
-    <section class="academic page-width section-space" id="research">
-      <div class="section-label" data-i18n="researchLabel">RESEARCH &amp; PUBLICATIONS</div>
-      <h2 class="editorial-title" data-i18n="researchTitle">Learning from nature.<br><em>Building for water.</em></h2>
-      <div class="academic-grid">
-        <article><p class="academic-date">SEP 2026 — PRESENT</p><h3 data-i18n="lateralTitle">Artificial lateral-line sensing</h3><p data-i18n="lateralBody">Independent undergraduate research on a pressure-based sensing prototype for depth and attitude estimation in still water. On-device processing has been benchmarked with synthetic pressure data. Physical sensor acquisition and experimental validation are pending.</p></article>
-        <article><p class="academic-date">DEC 2025 — AUG 2026</p><h3 data-i18n="electroTitle">Underwater electrosensing</h3><p data-i18n="electroBody">Supported hardware integration, sensor wiring, and circuit debugging for an electrosensing test platform. Assisted with parameter tuning and acquisition scripts, conducted repeated trials, and organized sensor data for validation.</p></article>
-      </div>
-      <article class="publication"><span class="academic-date" data-i18n="publishedLabel">PUBLISHED · 2026</span><h3>Electrosensing-based three-dimensional localization and obstacle avoidance for underwater robots with a mobile surface beacon in shallow-water environments</h3><p>Chen, T., Liu, P., Gao, Y., Xie, X., <strong>Sun, S.</strong>, Wang, C., &amp; Xie, G.</p><p><em>Bioinspiration &amp; Biomimetics</em>, 21(5), 056015.</p><a class="text-link" href="https://doi.org/10.1088/1748-3190/ae9d1e" data-i18n="readPublication">Read publication ↗</a></article>
-      <div class="academic-grid academic-support"><article><h3 data-i18n="skillsLabel">Tools &amp; skills</h3><p data-i18n="skillsBody">Python, NumPy, scikit-learn; introductory TensorFlow/Keras experiments. STM32, Keil µVision, sensor integration, circuit debugging, and PCB layout in EasyEDA Pro. Basic SolidWorks modeling; Git and GitHub.</p></article><article><h3 data-i18n="projectsLabel">Open study notebooks</h3><a class="project-link" href="https://github.com/sinuosun/MachineLearningNote">Machine Learning Notes <span>↗</span></a><a class="project-link" href="https://github.com/sinuosun/SimulatedElectronicTechnology">Analog Electronics Notes <span>↗</span></a></article></div>
-    </section>
-    <section class="explorations" id="explorations" aria-labelledby="explore-title">
-      <div class="page-width section-space">
-        <div class="section-label"><span data-i18n="exploreLabel">AREAS OF EXPLORATION</span></div>
-        <div class="explore-heading reveal">
-          <img class="research-orbit" src="assets/orbit.svg" width="640" height="640" loading="lazy" alt="">
-<h2 class="editorial-title" id="explore-title" data-i18n="exploreTitle">Following the<br><em>interesting questions.</em></h2><p data-i18n="exploreIntro">Not a finished map.<br>A few directions I keep returning to.</p></div>
-        <div class="exploration-list">
-          <details id="field-math" class="exploration-row reveal" open>
-            <summary><span class="row-number">I.</span><span class="row-heading"><span class="row-kicker" data-i18n="mathKicker">THE LANGUAGE OF STRUCTURE</span><span class="row-title" data-i18n="mathTitle">Mathematics</span></span><span class="row-tags" data-i18n="mathTags">Analysis / Algebra / Physics</span><span class="expand-mark" aria-hidden="true"></span></summary>
-            <div class="exploration-detail"><figure class="research-plate">
-              <div class="plate-top"><span>FIG. 01</span><span data-i18n="conceptPlate">CONCEPTUAL STUDY</span><span class="plate-cross" aria-hidden="true">+</span></div>
-              <img src="assets/mathematics-atlas.svg" width="640" height="400" loading="lazy" alt="A saddle surface with a local tangent plane and coordinate curves.">
-              <figcaption><span data-i18n="mathPlate">Local structure, global form</span><button type="button" class="plate-expand" data-plate="mathematics-atlas" aria-label="Enlarge Local structure, global form" hidden><span data-i18n="viewPlate">View plate</span> <span aria-hidden="true">↗</span></button></figcaption>
-            </figure><div><p data-i18n="mathBody">Mathematics gives me a language for describing structure precisely. I’m building foundations in analysis, linear algebra, and physics, with a curiosity for the geometry behind the symbols.</p><p class="detail-note" data-i18n="mathNote">On my mind: eigenvalues, geometric intuition, optimization, and how abstract concepts become computational tools.</p></div></div>
-          </details>
-          <details id="field-systems" class="exploration-row reveal">
-            <summary><span class="row-number">II.</span><span class="row-heading"><span class="row-kicker" data-i18n="systemsKicker">WHERE CODE MEETS THE WORLD</span><span class="row-title" data-i18n="systemsTitle">Embedded systems</span></span><span class="row-tags" data-i18n="systemsTags">Sensors / Robotics / Feedback</span><span class="expand-mark" aria-hidden="true"></span></summary>
-            <div class="exploration-detail"><figure class="research-plate">
-              <div class="plate-top"><span>FIG. 02</span><span data-i18n="conceptPlate">CONCEPTUAL STUDY</span><span class="plate-cross" aria-hidden="true">+</span></div>
-              <img src="assets/embedded-atlas.svg" width="640" height="400" loading="lazy" alt="A feedback control loop linking reference, controller, actuator, plant and sensor.">
-              <figcaption><span data-i18n="systemsPlate">The world closes the loop</span><button type="button" class="plate-expand" data-plate="embedded-atlas" aria-label="Enlarge The world closes the loop" hidden><span data-i18n="viewPlate">View plate</span> <span aria-hidden="true">↗</span></button></figcaption>
-            </figure><div><p data-i18n="systemsBody">I’m drawn to the small, concrete details that make hardware behave correctly: signals, sensors, motion, and imperfect real-world feedback.</p><p class="detail-note" data-i18n="systemsNote">The question: how do you turn a clean idea into a system that works under messy constraints?</p></div></div>
-          </details>
-          <details id="field-ai" class="exploration-row reveal">
-            <summary><span class="row-number">III.</span><span class="row-heading"><span class="row-kicker" data-i18n="aiKicker">INTELLIGENCE, IN COLLABORATION</span><span class="row-title" data-i18n="aiTitle">AI &amp; agents</span></span><span class="row-tags" data-i18n="aiTags">Reasoning / Memory / Tools</span><span class="expand-mark" aria-hidden="true"></span></summary>
-            <div class="exploration-detail"><figure class="research-plate">
-              <div class="plate-top"><span>FIG. 03</span><span data-i18n="conceptPlate">CONCEPTUAL STUDY</span><span class="plate-cross" aria-hidden="true">+</span></div>
-              <img src="assets/agent-atlas.svg" width="640" height="400" loading="lazy" alt="An agent architecture connecting human goals, reasoning, memory, tools and observations.">
-              <figcaption><span data-i18n="aiPlate">Intelligence as a system</span><button type="button" class="plate-expand" data-plate="agent-atlas" aria-label="Enlarge Intelligence as a system" hidden><span data-i18n="viewPlate">View plate</span> <span aria-hidden="true">↗</span></button></figcaption>
-            </figure><div><p data-i18n="aiBody">I’m exploring how agents reason, interact, remember, and support human creativity while keeping human judgment at the center.</p><p class="detail-note" data-i18n="aiNote">Earlier game-agent experiments are paused. The broader question remains: how should intelligent tools cooperate with us?</p></div></div>
-          </details>
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <div class="meta kicker" data-zh="北京大学 · 机器人工程">Peking University · Robotics Engineering</div>
+        <h1 id="name">Sinuo <i>Sun</i><span>.</span></h1>
+        <p data-zh="我是一名本科生，研究仿生机器人与水下感知。我希望了解鱼类如何感知周围的水流，以及机器人能从中学到什么。">I’m an undergraduate researcher in bio-inspired robotics. I study how fish sense the water around them and how underwater robots might do the same.</p>
+        <div class="actions">
+          <a class="primary" href="#research"><span data-zh="浏览研究">View research</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
+          <a href="https://github.com/sinuosun"><svg class="gh" aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
+      <figure id="atlas">
+        <div class="stage">
+          <canvas id="current" aria-hidden="true"></canvas>
+          <div class="specimen">
+            <img src="assets/tuna.jpg" width="1983" height="793" alt="Illustration of an Atlantic bluefin tuna" fetchpriority="high">
+            <img src="assets/shark.jpg" width="1983" height="793" alt="Illustration of a great white shark" hidden loading="lazy">
+            <svg class="annotation" aria-hidden="true" viewBox="0 0 1000 400">
+              <g id="tuna-line"><path id="lateral" d="M268 154 Q390 119 546 154 T844 195"/>
+                <path d="M607 167 700 -38H842" class="leader"/>
+              </g>
+              <g id="shark-line"><path d="M36 192 116 -38H338" class="leader"/></g>
+            </svg>
+            <span class="callout" data-zh="侧线">Lateral line</span>
+            <span class="callout" hidden data-zh="电感受器">Electroreceptors</span>
+          </div>
+        </div>
+        <figcaption>
+          <div class="species" aria-live="polite">
+            <span class="meta" id="fig">Fig. 01</span><i lang="la">Thunnus thynnus</i>
+          </div>
+          <div class="controls" hidden>
+            <button id="prev" aria-label="Previous illustration"><svg class="back"><use href="#right"/></svg></button>
+            <button id="next" aria-label="Next illustration"><svg><use href="#right"/></svg></button>
+            <button id="motion" aria-label="Pause animations">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
     </section>
-    <section class="now page-width section-space" id="now" aria-labelledby="now-title">
-      <div class="section-label"><span data-i18n="nowLabel">ON THE DESK, RIGHT NOW</span></div>
-      <div class="now-heading reveal"><h2 class="editorial-title" id="now-title" data-i18n="nowTitle">A work in <em>progress.</em></h2><p data-i18n="nowIntro">Building foundations, trying small things,<br>leaving space for what comes next.</p></div>
-      <p class="art-note" data-i18n="artNote">Motion studies · waves, signals, and light</p>
-      <div class="now-grid">
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="study" aria-label="Animated conceptual study of a wave field" role="img"></canvas></div></div><h3 data-i18n="learningTitle">Learning the fundamentals</h3><p data-i18n="learningBody">Mathematical analysis, higher algebra, general physics, data structures, and algorithmic thinking.</p><span class="item-foot" data-i18n="learningFoot">THE GRAMMAR OF FUTURE WORK</span></article>
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="experiment" aria-label="Animated conceptual study of sensor signal propagation" role="img"></canvas></div></div><h3 data-i18n="makingTitle">Making small experiments</h3><p data-i18n="makingBody">Python, web design, embedded development, and local AI-assisted workflows. Small prototypes to test bigger ideas.</p><span class="item-foot" data-i18n="makingFoot">MAKE IT. TEST IT. REVISE IT.</span></article>
-        <article class="now-item reveal"><div class="desk-plate" aria-hidden="true"><div class="motion-study"><canvas data-study="attention" aria-label="Animated conceptual study of optical focusing" role="img"></canvas></div></div><h3 data-i18n="reflectTitle">Practicing attention</h3><p data-i18n="reflectBody">Photography, literature, and essays. Keeping technical curiosity connected to life beyond the screen.</p><span class="item-foot" data-i18n="reflectFoot">CLARITY IS A HABIT OF ATTENTION</span></article>
-      </div>
 
+    <section class="wrap chapter" id="research">
+      <h2><span data-zh="研究经历">Research</span></h2>
+      <div class="projects">
+        <article>
+          <div class="plot"><canvas data-study="pressure" aria-hidden="true"></canvas></div>
+          <div class="meta active" data-zh="2026 年 9 月至今 · 独立研究">Sep 2026 – Present · Independent research</div>
+          <h3 data-zh="人工侧线感知">Artificial lateral-line sensing</h3>
+          <p data-zh="我正在为仿生机器鱼开发压力感知原型。首先想回答的问题是，在静水中，能否根据鱼身不同位置的压力估计深度和姿态？">I’m developing a pressure-sensing prototype for a robotic fish. Can pressure readings along its body tell us its depth and orientation in still water?</p>
+          <p data-zh="目前已用合成压力数据完成端侧基准测试。实体传感器采集与实验验证尚待开展。">I’ve benchmarked the processing pipeline on the device using synthetic pressure data. Physical sensor measurements and experimental validation are still pending.</p>
+        </article>
+        <article>
+          <div class="plot"><canvas data-study="electric" aria-hidden="true"></canvas></div>
+          <div class="meta" data-zh="2025 年 12 月至 2026 年 8 月 · 参与研究">Dec 2025 – Aug 2026 · Research participant</div>
+          <h3 data-zh="水下电感知与机器人定位">Underwater electrosensing</h3>
+          <p data-zh="我参与了水下机器人定位实验平台的搭建和调试，负责部分传感器接线和电路排查。">I helped integrate and debug an electrosensing platform for underwater robot localization, including sensor wiring and circuit troubleshooting.</p>
+          <p data-zh="我还协助调整实验参数、编写采集脚本，进行了多轮实验并整理了传感器数据。">I also helped tune experimental parameters and write data acquisition scripts, ran repeated trials, and organized sensor data for validation.</p>
+          <a class="inline" href="#publications"><span data-zh="相关论文">Related publication</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
+        </article>
+      </div>
+      <small data-zh="插图与动态示意图仅用于说明感知原理，不代表实验数据。">The illustrations and moving diagrams are conceptual studies, not experimental data.</small>
     </section>
-    <section class="questions page-width" id="questions" aria-labelledby="question-title">
-      <div class="question-inner">
 
-        <div class="question-heading"><div class="section-label"><span data-i18n="questionLabel">A SMALL THOUGHT EXPERIMENT</span></div><h2 class="editorial-title" id="question-title" data-i18n="questionTitle">What made you<br><em>curious today?</em></h2><figure class="painting">
-          <div class="painting-window"><img src="assets/rembrandt-aristotle.jpg" width="1138" height="1200" alt="Aristotle’s hand rests on Homer’s marble bust, a detail from Rembrandt’s painting" loading="lazy"></div>
-          <figcaption class="artwork-credit"><a href="https://www.metmuseum.org/art/collection/search/437394"><span data-i18n="paintingCredit">Rembrandt, Aristotle with a Bust of Homer (detail)</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><span data-i18n="paintingPeriod">1653 · The Met</span></figcaption>
-        </figure></div>
-        <div class="question-interaction"><p class="question-intro" data-i18n="questionIntro">Bring a question. Leave with another way to see it.</p><form id="reflection-form"><label for="question-input" data-i18n="questionInputLabel">YOUR QUESTION</label><div class="input-line"><input id="question-input" name="question" type="text" maxlength="240" placeholder="What should I build next?" autocomplete="off" data-placeholder="questionPlaceholder"><button type="submit" aria-label="Reflect on your question" id="reflect-button"><svg><use href="#arrow"/></svg></button></div><p class="question-privacy" data-i18n="questionPrivacy">A little reflection tool, not an AI chat. Nothing is sent or saved.</p></form><div class="reflection-result"><span class="result-label" data-i18n="perspectiveLabel">A DIFFERENT PERSPECTIVE</span><p id="reflection-answer" aria-live="polite" aria-atomic="true" data-i18n="initialPrompt">What would a simple prototype reveal in one afternoon?</p><button id="another-prompt" class="text-link" type="button"><span data-i18n="anotherPrompt">Turn it over again</span><span aria-hidden="true">↻</span></button></div><noscript><p>This corner needs JavaScript to offer another prompt. You can still take the question above with you.</p></noscript></div>
+    <section class="wrap chapter" id="publications">
+      <h2><span data-zh="发表论文">Publications</span></h2>
+      <article class="paper">
+        <div><div class="meta">2026</div><i>Bioinspiration &amp; Biomimetics</i><div>21 (5) · 056015</div></div>
+        <div>
+          <h3 lang="en">Electrosensing-based three-dimensional localization and obstacle avoidance for underwater robots with a mobile surface beacon in shallow-water environments</h3>
+          <p id="authors">Chen, T., Liu, P., Gao, Y., Xie, X., <strong>Sun, S.</strong>, Wang, C., &amp; Xie, G.</p>
+          <div class="citation">
+            <a class="inline" href="https://doi.org/10.1088/1748-3190/ae9d1e">DOI 10.1088/1748-3190/ae9d1e<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button class="inline" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite" data-zh="复制引用">Copy citation</span></button>
+          </div>
+          <textarea readonly hidden aria-label="Citation"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap chapter" id="notes">
+      <h2><span data-zh="学习笔记">Study notes</span></h2>
+      <div class="projects">
+        <a href="https://github.com/sinuosun/MachineLearningNote">
+          <h3><span data-zh="机器学习">Machine learning</span><svg aria-hidden="true"><use href="#out"/></svg></h3>
+          <p data-zh="用 Python 练习线性回归、逻辑回归、模型评估与神经网络基础。">Python exercises in linear and logistic regression, model evaluation, and introductory neural networks.</p>
+        </a>
+        <a href="https://github.com/sinuosun/SimulatedElectronicTechnology">
+          <h3><span data-zh="模拟电子技术">Analog electronics</span><svg aria-hidden="true"><use href="#out"/></svg></h3>
+          <p data-zh="电路分析、暂态响应、频率响应与半导体基础的学习笔记和例题。">Worked examples on circuit analysis, transient and frequency response, and semiconductor fundamentals.</p>
+        </a>
       </div>
     </section>
-    <section class="contact page-width section-space" aria-labelledby="contact-title"><div class="section-label"><span data-i18n="contactLabel">KEEP THE CONVERSATION GOING</span></div><svg class="contact-orbits" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="154"/><ellipse cx="200" cy="200" rx="190" ry="73" transform="rotate(-35 200 200)"/><ellipse cx="200" cy="200" rx="190" ry="73" transform="rotate(35 200 200)"/><path d="M200 4v392M4 200h392"/><circle class="orbit-point" cx="326" cy="110" r="5"/></svg><div class="contact-heading"><h2 id="contact-title" class="editorial-title reveal" data-i18n="contactTitle">Good ideas begin<br>with <em>a hello.</em></h2><a class="contact-arrow" href="mailto:snsun25@stu.pku.edu.cn" aria-label="Email Sinuo Sun"><svg><use href="#arrow"/></svg></a></div><div class="contact-bottom"><a class="email-link" href="mailto:snsun25@stu.pku.edu.cn">snsun25@stu.pku.edu.cn</a><p data-i18n="contactNote">Questions, shared interests, or an interesting idea.<br>I’d be glad to hear from you.</p></div></section>
+
+    <section class="wrap chapter" id="about">
+      <h2><span data-zh="关于我">About me</span></h2>
+      <div class="paper">
+        <div><div class="meta" data-zh="中国 · 北京">Beijing, China</div><i data-zh="北京大学">Peking University</i><div data-zh="工学学士在读 · 预计 2029 年毕业">B.Eng. expected 2029</div></div>
+        <div>
+          <p data-zh="我在北京大学学习机器人工程，尤其关注嵌入式系统和机器学习。我喜欢从一个具体问题出发，亲手搭电路，再写代码检验自己的想法。">I study Robotics Engineering at Peking University, with a particular interest in embedded systems and machine learning. I like working on both sides of a sensor, from wiring the circuit to writing the code that interprets its readings.</p>
+          <p data-zh="在工程之外，我喜欢摄影、文学和写随笔。">Away from the workbench, I enjoy photography, literature, and writing essays.</p>
+          <details>
+            <summary data-zh="工具与技能">Tools and skills</summary>
+            <p data-zh="Python、NumPy、scikit-learn，使用 TensorFlow/Keras 进行入门实验。STM32、Keil µVision、传感器集成、电路调试、嘉立创 EDA 专业版 PCB 布局。基础 SolidWorks 建模、Git 与 GitHub。">Python, NumPy, scikit-learn, and introductory experiments with TensorFlow/Keras. STM32, Keil µVision, sensor integration, circuit debugging, and PCB layout in EasyEDA Pro. Basic SolidWorks modeling, Git, and GitHub.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
-  <dialog class="plate-dialog" id="plate-dialog" aria-labelledby="plate-dialog-title">
-    <div class="plate-dialog-bar"><span id="plate-dialog-title"></span><button type="button" id="plate-close"><span data-i18n="closePlate">Close</span> <span aria-hidden="true">×</span></button></div>
-    <img id="plate-dialog-image" alt="" width="640" height="400">
-    <p data-i18n="plateDisclaimer">An illustrated concept, not a record of a completed project.</p>
-  </dialog>
-  <footer class="footer page-width"><span>© <span id="year">2026</span> Sinuo Sun</span><a href="#top"><span data-i18n="backTop">Back to top</span><span aria-hidden="true">↑</span></a></footer>
+  <footer id="contact">
+    <canvas class="horizon" data-study="sunset" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 data-zh="联系我">Get in touch</h2>
+      <a class="email" href="mailto:snsun25@stu.pku.edu.cn">snsun25@stu.pku.edu.cn<svg aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="end"><span>© <span id="year">2026</span> Sinuo Sun</span><a href="https://github.com/sinuosun">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a><a href="#top"><span data-zh="回到顶部">Back to top</span><svg class="up" aria-hidden="true"><use href="#right"/></svg></a></div>
+    </div>
+  </footer>
 </body>
 </html>
