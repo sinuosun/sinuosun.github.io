@@ -1,751 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sinuo Sun | PKU</title>
-  <style>
-    :root {
-      --bg: #f4f1ea;
-      --panel: #11110f;
-      --panel-soft: #1b1a17;
-      --text: #151515;
-      --muted: #666158;
-      --line: #d9d1c4;
-      --soft: #ebe6dc;
-      --accent: #c96442;
-      --accent-soft: #ead2c6;
-      --white: #fffaf2;
-      --radius-xl: 28px;
-      --radius-md: 16px;
-      --shadow: 0 24px 80px rgba(33, 27, 18, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(201, 100, 66, 0.10), transparent 28%),
-        radial-gradient(circle at 82% 35%, rgba(0, 0, 0, 0.05), transparent 24%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .page {
-      width: min(1180px, calc(100% - 44px));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(21, 21, 21, 0.08);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
-
-    .mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--text);
-      color: var(--bg);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      transition: transform 0.35s ease;
-    }
-
-    .brand:hover .mark {
-      transform: rotate(-12deg) scale(1.08);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      color: #26231f;
-      font-size: 14px;
-    }
-
-    nav a {
-      position: relative;
-      padding: 8px 0;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 3px;
-      width: 100%;
-      height: 1px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.25s ease;
-    }
-
-    nav a:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    .mail-btn {
-      background: var(--text);
-      color: var(--bg);
-      border: 1px solid var(--text);
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .mail-btn:hover {
-      transform: translateY(-2px);
-      background: transparent;
-      color: var(--text);
-    }
-
-    .quote-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 36px 0 18px;
-      color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(18px, 2.3vw, 28px);
-      line-height: 1.3;
-      text-align: center;
-    }
-
-    .quote-strip::before,
-    .quote-strip::after {
-      content: "";
-      width: min(120px, 12vw);
-      height: 1px;
-      background: var(--line);
-    }
-
-    .hero {
-      padding: 62px 0 58px;
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 76px;
-      align-items: end;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(54px, 9vw, 112px);
-      line-height: 0.93;
-      letter-spacing: -0.07em;
-      max-width: 760px;
-    }
-
-    .underline {
-      text-decoration: underline;
-      text-decoration-thickness: 0.07em;
-      text-underline-offset: 0.10em;
-      text-decoration-color: rgba(21, 21, 21, 0.75);
-      transition: text-decoration-color 0.2s ease;
-    }
-
-    .underline:hover {
-      text-decoration-color: var(--accent);
-    }
-
-    .hero-copy {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(20px, 2vw, 30px);
-      line-height: 1.18;
-      color: #201c18;
-      max-width: 420px;
-    }
-
-    .hero-copy span {
-      color: var(--muted);
-    }
-
-    .feature-panel {
-      min-height: 420px;
-      margin-bottom: 78px;
-      border-radius: var(--radius-xl);
-      background: var(--panel);
-      color: var(--white);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      box-shadow: var(--shadow);
-      position: relative;
-      isolation: isolate;
-    }
-
-    .feature-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(115deg, transparent 0 50%, rgba(255, 255, 255, 0.05) 50% 51%, transparent 51%),
-        radial-gradient(circle at var(--mx, 72%) var(--my, 44%), rgba(201, 100, 66, 0.24), transparent 22%);
-      z-index: -1;
-      transition: opacity 0.3s ease;
-    }
-
-    .panel-copy {
-      padding: clamp(34px, 6vw, 80px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .panel-copy h2 {
-      margin: 0 0 24px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(48px, 7vw, 96px);
-      line-height: 0.95;
-      letter-spacing: -0.05em;
-      font-weight: 500;
-    }
-
-    .panel-copy p {
-      margin: 0;
-      color: rgba(255, 250, 242, 0.76);
-      font-size: 18px;
-      line-height: 1.55;
-      max-width: 380px;
-    }
-
-    .pattern {
-      position: relative;
-      min-height: 360px;
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-
-    .cell {
-      position: absolute;
-      border: 1px solid rgba(255, 250, 242, 0.72);
-      border-radius: 34% 66% 49% 51% / 44% 48% 52% 56%;
-      opacity: 0.38;
-      transform: rotate(var(--r));
-      transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease;
-    }
-
-    .feature-panel:hover .cell {
-      opacity: 0.72;
-      border-color: rgba(255, 250, 242, 0.95);
-      transform: rotate(calc(var(--r) + 8deg)) scale(1.04);
-    }
-
-    .cell:nth-child(1) { width: 150px; height: 120px; left: 10%; top: 15%; --r: 8deg; }
-    .cell:nth-child(2) { width: 180px; height: 136px; left: 42%; top: 10%; --r: -14deg; }
-    .cell:nth-child(3) { width: 128px; height: 156px; left: 72%; top: 24%; --r: 18deg; }
-    .cell:nth-child(4) { width: 210px; height: 150px; left: 20%; top: 48%; --r: -4deg; }
-    .cell:nth-child(5) { width: 170px; height: 190px; left: 56%; top: 46%; --r: 11deg; }
-    .cell:nth-child(6) { width: 115px; height: 112px; left: 4%; top: 72%; --r: -19deg; }
-
-    .section-title {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin: 0 0 22px;
-      border-top: 1px solid var(--line);
-      padding-top: 28px;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      font-size: clamp(34px, 5vw, 64px);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .section-title p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 420px;
-      line-height: 1.55;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 70px;
-    }
-
-    .card {
-      min-height: 252px;
-      background: rgba(255, 250, 242, 0.42);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
-      cursor: pointer;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      background: rgba(255, 250, 242, 0.72);
-      box-shadow: 0 18px 60px rgba(33, 27, 18, 0.10);
-    }
-
-    .card h3 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-
-    .card p {
-      margin: 16px 0 0;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    .card .tag {
-      width: fit-content;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .card .detail {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
-    }
-
-    .card .detail > div {
-      overflow: hidden;
-    }
-
-    .card.active .detail {
-      grid-template-rows: 1fr;
-    }
-
-    .question-box {
-      background: var(--soft);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--line);
-      padding: clamp(26px, 5vw, 48px);
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 70px;
-    }
-
-    .question-box h2 {
-      margin: 0;
-      font-size: clamp(32px, 4vw, 56px);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .question-box p {
-      color: var(--muted);
-      line-height: 1.65;
-      margin: 18px 0 0;
-    }
-
-    .prompt-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px;
-    }
-
-    .prompt-row input {
-      width: 100%;
-      border: 0;
-      outline: none;
-      background: transparent;
-      padding: 12px 8px;
-      font: inherit;
-      color: var(--text);
-    }
-
-    .prompt-row button {
-      border: 0;
-      background: var(--text);
-      color: var(--bg);
-      border-radius: 10px;
-      padding: 12px 15px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .prompt-row button:hover {
-      transform: translateY(-2px);
-      background: var(--accent);
-    }
-
-    .answer {
-      margin-top: 14px;
-      color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.5;
-      min-height: 56px;
-    }
-
-    footer {
-      padding: 32px 0 46px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .fade-in {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeIn 0.75s ease forwards;
-    }
-
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
-
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 900px) {
-      nav {
-        display: none;
-      }
-
-      .hero,
-      .feature-panel,
-      .question-box {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        gap: 30px;
-        padding-top: 42px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .section-title {
-        display: block;
-      }
-
-      .section-title p {
-        margin-top: 14px;
-      }
-
-      .pattern {
-        min-height: 300px;
-        border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      footer {
-        flex-direction: column;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .page {
-        width: min(100% - 26px, 1180px);
-      }
-
-      .quote-strip::before,
-      .quote-strip::after {
-        display: none;
-      }
-
-      .topbar {
-        height: 64px;
-      }
-
-      .mail-btn {
-        padding: 9px 12px;
-      }
-
-      .feature-panel {
-        border-radius: 20px;
-      }
-
-      .panel-copy,
-      .card,
-      .question-box {
-        padding: 22px;
-      }
-
-      .prompt-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinuo Sun — Robotics Engineering · Peking University</title>
+  <meta name="description" content="Sinuo Sun, undergraduate researcher at Peking University. Bio-inspired robotics, underwater sensing, publications and open study notes.">
+  <meta name="theme-color" content="#faf8f1">
+  <meta property="og:title" content="Sinuo Sun — Underwater sensing &amp; robotics">
+  <meta property="og:description" content="Research, publications and study notes from Peking University.">
+  <meta property="og:image" content="https://sinuosun.github.io/assets/tuna.jpg">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.plot,.horizon{display:none}</style></noscript>
+  <script defer src="app.js"></script>
+  <script defer src="motion-studies.js"></script>
 </head>
-<body>
-  <div class="page">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="Sinuo Sun homepage">
-        <span class="mark">S</span>
-        <span>Sinuo Sun</span>
-      </a>
-
-      <nav aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#focus">Focus</a>
-        <a href="#questions">Questions</a>
-      </nav>
-
-      <a class="mail-btn" href="mailto:Monet_Snow@outlook.com">Contact</a>
-    </header>
-
-    <main id="top">
-      <div class="quote-strip fade-in">认知始于对无知的承认，你今日因何而疑惑？</div>
-
-      <section class="hero">
-        <div class="fade-in delay-1">
-          <div class="eyebrow">Peking University · College of Engineering</div>
-          <h1>
-            Learning at the edge of <span class="underline">systems</span>,
-            <span class="underline">reasoning</span>, and <span class="underline">creation</span>.
-          </h1>
+<body id="top">
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.38.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.15v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .6"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header class="wrap">
+    <a href="#top" class="brand"><img src="assets/favicon.svg" alt="" width="43" height="43">Sinuo Sun</a>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false" hidden><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+    <nav id="nav">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#publications" data-zh="论文">Publications</a>
+      <a href="#notes" data-zh="笔记">Notes</a>
+      <a href="#about" data-zh="关于我">About</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" lang="zh" hidden>中文</button>
+      <a href="#contact" class="contact-link"><span data-zh="联系我">Contact</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div class="intro">
+        <div class="meta kicker" data-zh="北京大学 · 机器人工程">Peking University · Robotics Engineering</div>
+        <h1 id="name">Sinuo <i>Sun</i><span>.</span></h1>
+        <p data-zh="我是一名本科生，研究仿生机器人与水下感知。我希望了解鱼类如何感知周围的水流，以及机器人能从中学到什么。">I’m an undergraduate researcher in bio-inspired robotics. I study how fish sense the water around them and how underwater robots might do the same.</p>
+        <div class="actions">
+          <a class="primary" href="#research"><span data-zh="浏览研究">View research</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
+          <a href="https://github.com/sinuosun"><svg class="gh" aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-
-        <p class="hero-copy fade-in delay-2">
-          I am an undergraduate student exploring mathematics, embedded systems, and AI agents.
-          <span>My interests live between rigorous structure and imaginative construction.</span>
-        </p>
-      </section>
-
-      <section class="feature-panel fade-in delay-3" aria-label="Personal introduction panel">
-        <div class="panel-copy">
-          <h2>Think,<br />build,<br />revise.</h2>
-          <p>
-            I enjoy turning abstract ideas into working prototypes, and turning confusing questions
-            into clearer models. For me, engineering is not only implementation, but also a disciplined way of seeing.
-          </p>
-        </div>
-        <div class="pattern" aria-hidden="true">
-          <span class="cell"></span>
-          <span class="cell"></span>
-          <span class="cell"></span>
-          <span class="cell"></span>
-          <span class="cell"></span>
-          <span class="cell"></span>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="section-title">
-          <h2>About me</h2>
-          <p>
-            A compact personal page for academic identity, technical exploration, and future projects.
-            Click the cards below for a little more context.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">Foundation</span>
-              <h3>Mathematics as language</h3>
-              <p>
-                I am building a foundation in analysis, linear algebra, and physics, treating mathematics as a way to describe structure precisely.
-              </p>
-              <div class="detail"><div><p>
-                Current curiosities include eigenvalues, geometric intuition, optimization, and the way abstract concepts become computational tools.
-              </p></div></div>
-            </div>
-          </article>
-
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">Engineering</span>
-              <h3>Systems that touch reality</h3>
-              <p>
-                I am interested in embedded systems, sensors, robotics, and the small but concrete details that make hardware behave correctly.
-              </p>
-              <div class="detail"><div><p>
-                I like projects where code meets signals, motion, constraints, and imperfect real-world feedback.
-              </p></div></div>
-            </div>
-          </article>
-
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">AI</span>
-              <h3>Agents, cognition, and tools</h3>
-              <p>
-                I am exploring how AI agents can reason, interact, remember, and assist human creativity without replacing human judgment.
-              </p>
-              <div class="detail"><div><p>
-                Earlier game-agent experiments are currently paused, but the broader question remains: how should intelligent tools cooperate with us?
-              </p></div></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="focus">
-        <div class="section-title">
-          <h2>Current focus</h2>
-          <p>
-            No fixed flagship project for now. The page is designed to leave space for future work, notes, essays, and prototypes.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">Learning</span>
-              <h3>Core coursework</h3>
-              <p>Mathematical analysis, higher algebra, general physics, data structures, and algorithmic thinking.</p>
-              <div class="detail"><div><p>These are not only courses, but also the grammar of future engineering work.</p></div></div>
-            </div>
-          </article>
-
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">Making</span>
-              <h3>Small prototypes</h3>
-              <p>Practical experiments in Python, web design, embedded development, and local AI-assisted workflows.</p>
-              <div class="detail"><div><p>Small projects are a low-risk way to test ideas before they become larger systems.</p></div></div>
-            </div>
-          </article>
-
-          <article class="card" tabindex="0">
-            <div>
-              <span class="tag">Reflection</span>
-              <h3>Writing and perception</h3>
-              <p>Photography, literature, and essays help me keep technical work connected with human experience.</p>
-              <div class="detail"><div><p>Clarity is not only a property of code or proofs; it is also a habit of attention.</p></div></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="questions" class="question-box">
-        <div>
-          <h2>What are you curious about?</h2>
-          <p>
-            A small interactive corner: type a question or press the button, and the page will return a reflective prompt.
-          </p>
-        </div>
-
-        <div>
-          <div class="prompt-row">
-            <input id="questionInput" type="text" placeholder="Type a question, e.g. What should I build next?" />
-            <button id="askButton">Reflect</button>
+      </div>
+      <figure id="atlas">
+        <div class="stage">
+          <canvas id="current" aria-hidden="true"></canvas>
+          <div class="specimen">
+            <img src="assets/tuna.jpg" width="1983" height="793" alt="Illustration of an Atlantic bluefin tuna" fetchpriority="high">
+            <img src="assets/shark.jpg" width="1983" height="793" alt="Illustration of a great white shark" hidden loading="lazy">
+            <svg class="annotation" aria-hidden="true" viewBox="0 0 1000 400">
+              <g id="tuna-line"><path id="lateral" d="M268 154 Q390 119 546 154 T844 195"/>
+                <path d="M607 167 700 -38H842" class="leader"/>
+              </g>
+              <g id="shark-line"><path d="M36 192 116 -38H338" class="leader"/></g>
+            </svg>
+            <span class="callout" data-zh="侧线">Lateral line</span>
+            <span class="callout" hidden data-zh="电感受器">Electroreceptors</span>
           </div>
-          <div id="answer" class="answer">Try asking something. The best questions usually reveal the next step.</div>
         </div>
-      </section>
-    </main>
+        <figcaption>
+          <div class="species" aria-live="polite">
+            <span class="meta" id="fig">Fig. 01</span><i lang="la">Thunnus thynnus</i>
+          </div>
+          <div class="controls" hidden>
+            <button id="prev" aria-label="Previous illustration"><svg class="back"><use href="#right"/></svg></button>
+            <button id="next" aria-label="Next illustration"><svg><use href="#right"/></svg></button>
+            <button id="motion" aria-label="Pause animations">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
 
-    <footer>
-      <span>© <span id="year"></span> Sinuo Sun</span>
-      <span>Peking University · Beijing · <a href="mailto:Monet_Snow@outlook.com">Monet_Snow@outlook.com</a></span>
-    </footer>
-  </div>
+    <section class="wrap chapter" id="research">
+      <h2><span data-zh="研究经历">Research</span></h2>
+      <div class="projects">
+        <article>
+          <div class="plot"><canvas data-study="pressure" aria-hidden="true"></canvas></div>
+          <div class="meta active" data-zh="2026 年 9 月至今 · 独立研究">Sep 2026 – Present · Independent research</div>
+          <h3 data-zh="人工侧线感知">Artificial lateral-line sensing</h3>
+          <p data-zh="我正在为仿生机器鱼开发压力感知原型。首先想回答的问题是，在静水中，能否根据鱼身不同位置的压力估计深度和姿态？">I’m developing a pressure-sensing prototype for a robotic fish. Can pressure readings along its body tell us its depth and orientation in still water?</p>
+          <p data-zh="目前已用合成压力数据完成端侧基准测试。实体传感器采集与实验验证尚待开展。">I’ve benchmarked the processing pipeline on the device using synthetic pressure data. Physical sensor measurements and experimental validation are still pending.</p>
+        </article>
+        <article>
+          <div class="plot"><canvas data-study="electric" aria-hidden="true"></canvas></div>
+          <div class="meta" data-zh="2025 年 12 月至 2026 年 8 月 · 参与研究">Dec 2025 – Aug 2026 · Research participant</div>
+          <h3 data-zh="水下电感知与机器人定位">Underwater electrosensing</h3>
+          <p data-zh="我参与了水下机器人定位实验平台的搭建和调试，负责部分传感器接线和电路排查。">I helped integrate and debug an electrosensing platform for underwater robot localization, including sensor wiring and circuit troubleshooting.</p>
+          <p data-zh="我还协助调整实验参数、编写采集脚本，进行了多轮实验并整理了传感器数据。">I also helped tune experimental parameters and write data acquisition scripts, ran repeated trials, and organized sensor data for validation.</p>
+          <a class="inline" href="#publications"><span data-zh="相关论文">Related publication</span><svg class="down" aria-hidden="true"><use href="#right"/></svg></a>
+        </article>
+      </div>
+      <small data-zh="插图与动态示意图仅用于说明感知原理，不代表实验数据。">The illustrations and moving diagrams are conceptual studies, not experimental data.</small>
+    </section>
 
-  <script>
-    const panel = document.querySelector('.feature-panel');
-    panel.addEventListener('pointermove', (event) => {
-      const rect = panel.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      panel.style.setProperty('--mx', `${x}%`);
-      panel.style.setProperty('--my', `${y}%`);
-    });
+    <section class="wrap chapter" id="publications">
+      <h2><span data-zh="发表论文">Publications</span></h2>
+      <article class="paper">
+        <div><div class="meta">2026</div><i>Bioinspiration &amp; Biomimetics</i><div>21 (5) · 056015</div></div>
+        <div>
+          <h3 lang="en">Electrosensing-based three-dimensional localization and obstacle avoidance for underwater robots with a mobile surface beacon in shallow-water environments</h3>
+          <p id="authors">Chen, T., Liu, P., Gao, Y., Xie, X., <strong>Sun, S.</strong>, Wang, C., &amp; Xie, G.</p>
+          <div class="citation">
+            <a class="inline" href="https://doi.org/10.1088/1748-3190/ae9d1e">DOI 10.1088/1748-3190/ae9d1e<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button class="inline" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite" data-zh="复制引用">Copy citation</span></button>
+          </div>
+          <textarea readonly hidden aria-label="Citation"></textarea>
+        </div>
+      </article>
+    </section>
 
-    const cards = document.querySelectorAll('.card');
-    cards.forEach((card) => {
-      const toggle = () => card.classList.toggle('active');
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggle();
-        }
-      });
-    });
+    <section class="wrap chapter" id="notes">
+      <h2><span data-zh="学习笔记">Study notes</span></h2>
+      <div class="projects">
+        <a href="https://github.com/sinuosun/MachineLearningNote">
+          <h3><span data-zh="机器学习">Machine learning</span><svg aria-hidden="true"><use href="#out"/></svg></h3>
+          <p data-zh="用 Python 练习线性回归、逻辑回归、模型评估与神经网络基础。">Python exercises in linear and logistic regression, model evaluation, and introductory neural networks.</p>
+        </a>
+        <a href="https://github.com/sinuosun/SimulatedElectronicTechnology">
+          <h3><span data-zh="模拟电子技术">Analog electronics</span><svg aria-hidden="true"><use href="#out"/></svg></h3>
+          <p data-zh="电路分析、暂态响应、频率响应与半导体基础的学习笔记和例题。">Worked examples on circuit analysis, transient and frequency response, and semiconductor fundamentals.</p>
+        </a>
+      </div>
+    </section>
 
-    const prompts = [
-      'Can this question be made smaller, sharper, and testable?',
-      'What assumption is hidden inside this question?',
-      'Which part is a fact, which part is a feeling, and which part is still unknown?',
-      'What would a simple prototype reveal within one afternoon?',
-      'If the answer were obvious in hindsight, what pattern would it probably have?',
-      'What would change if you explained this to a beginner?'
-    ];
-
-    const input = document.getElementById('questionInput');
-    const button = document.getElementById('askButton');
-    const answer = document.getElementById('answer');
-
-    button.addEventListener('click', () => {
-      const question = input.value.trim();
-      const base = prompts[Math.floor(Math.random() * prompts.length)];
-      answer.textContent = question ? `For “${question}”: ${base}` : base;
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+    <section class="wrap chapter" id="about">
+      <h2><span data-zh="关于我">About me</span></h2>
+      <div class="paper">
+        <div><div class="meta" data-zh="中国 · 北京">Beijing, China</div><i data-zh="北京大学">Peking University</i><div data-zh="工学学士在读 · 预计 2029 年毕业">B.Eng. expected 2029</div></div>
+        <div>
+          <p data-zh="我在北京大学学习机器人工程，尤其关注嵌入式系统和机器学习。我喜欢从一个具体问题出发，亲手搭电路，再写代码检验自己的想法。">I study Robotics Engineering at Peking University, with a particular interest in embedded systems and machine learning. I like working on both sides of a sensor, from wiring the circuit to writing the code that interprets its readings.</p>
+          <p data-zh="在工程之外，我喜欢摄影、文学和写随笔。">Away from the workbench, I enjoy photography, literature, and writing essays.</p>
+          <details>
+            <summary data-zh="工具与技能">Tools and skills</summary>
+            <p data-zh="Python、NumPy、scikit-learn，使用 TensorFlow/Keras 进行入门实验。STM32、Keil µVision、传感器集成、电路调试、嘉立创 EDA 专业版 PCB 布局。基础 SolidWorks 建模、Git 与 GitHub。">Python, NumPy, scikit-learn, and introductory experiments with TensorFlow/Keras. STM32, Keil µVision, sensor integration, circuit debugging, and PCB layout in EasyEDA Pro. Basic SolidWorks modeling, Git, and GitHub.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <canvas class="horizon" data-study="sunset" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 data-zh="联系我">Get in touch</h2>
+      <a class="email" href="mailto:snsun25@stu.pku.edu.cn">snsun25@stu.pku.edu.cn<svg aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="end"><span>© <span id="year">2026</span> Sinuo Sun</span><a href="https://github.com/sinuosun">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a><a href="#top"><span data-zh="回到顶部">Back to top</span><svg class="up" aria-hidden="true"><use href="#right"/></svg></a></div>
+    </div>
+  </footer>
 </body>
 </html>
